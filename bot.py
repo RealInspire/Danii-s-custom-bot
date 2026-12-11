@@ -7,10 +7,7 @@ intents = discord.Intents.default()
 client = discord.Client(intents=intents)
 tree = app_commands.CommandTree(client)
 
-@tree.command(name="ping", description="Replies with pong!")
-async def ping(interaction: discord.Interaction):
-    await interaction.response.send_message("pong!")
-
+#commands
 #Mee6 leaderboard command + API
 @tree.command(name="top", description="Shows Mee6 Leaderboard")
 async def top(interaction: discord.Interaction):

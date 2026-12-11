@@ -34,7 +34,7 @@ async def top(interaction: discord.Interaction):
 #Show danii's sensitivity (/sens)
 @tree.command(name="sens", description="Show danii's sensitivity")
 async def sens(interaction: discord.Interaction):
-    await interaction.response.send_message(f"Danii's sensitivity is 2.1 @ 1600dpi")
+    await interaction.response.send_message(f"Danii's Apex Legends sensitivity is 2.1 @ 1600dpi")
 
 @client.event
 async def on_ready():

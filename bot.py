@@ -8,7 +8,7 @@ client = discord.Client(intents=intents)
 tree = app_commands.CommandTree(client)
 
 #commands
-#Mee6 leaderboard command + API
+#Mee6 leaderboard command + API (/top)
 @tree.command(name="top", description="Shows Mee6 Leaderboard")
 async def top(interaction: discord.Interaction):
     await interaction.response.defer() # Thinking while fetching leaderboard
@@ -30,6 +30,11 @@ async def top(interaction: discord.Interaction):
 
     embed = discord.Embed(title="🏆 Level Leaderboard", description="\n".join(lines), color=discord.Color.gold())
     await interaction.followup.send(embed=embed)
+
+#Show danii's sensitivity (/sens)
+@tree.command(name="sens", description="Show danii's sensitivity")
+async def ping(interaction: discord.Interaction):
+    await interaction.response.send_message(f"Danii's sensitivity is 2.1 @ 1600dpi {round(client.latency * 1000)}ms")
 
 @client.event
 async def on_ready():

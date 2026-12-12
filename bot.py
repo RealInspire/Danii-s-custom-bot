@@ -52,11 +52,11 @@ class LeaderboardView(View):
 
 
 #Help command (/help)
-@tree.command(name="plshelp")
+@tree.command(name="plshelp", description="Display list of commands")
 async def help_cmd(interaction: discord.Interaction):
     embed = discord.Embed(title="Commands")
     for cmd in tree.get_commands():
-        embed.add_field(name=f"/{cmd.name}", value=cmd.description or "No description")
+        embed.add_field(name=f"/{cmd.name}", value=(cmd.description or "No description") + "\n", inline=False)
     try:
         await interaction.user.send(embed=embed)
         await interaction.response.send_message("Check your DMs!", ephemeral=True)

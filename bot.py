@@ -97,8 +97,9 @@ async def top(interaction: discord.Interaction):
 
 @client.event
 async def on_ready():
-    await tree.sync()
-    print(f"Synced {len(tree.get_commands())} slash commands")
+    tree.copy_global_to(guild=discord.Object(id=(os.getenv("GUILD_ID"))))
+    await tree.sync(guild=discord.Object(id=(os.getenv("GUILD_ID"))))
+    print(f"Synced {len(tree.get_commands())} slash commands to guild")
 
 client.run(os.getenv("DISCORD_TOKEN"))
 

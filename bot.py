@@ -8,7 +8,7 @@ intents = discord.Intents.default()
 client = discord.Client(intents=intents)
 tree = app_commands.CommandTree(client)
 
-#commands
+#commands    
 #Mee6 leaderboard command + API (/top)
 class LeaderboardView(View):
     def __init__(self, pages: list, interaction: discord.Interaction):
@@ -50,6 +50,21 @@ class LeaderboardView(View):
             await interaction.response.edit_message(embed=self.build_embed(), view=self)
 
 
+
+#Help command (/help)
+@tree.command(name="help")
+async def help_cmd(interaction: discord.Interaction):
+    embed = discord.Embed(title="Commands")
+    for cmd in tree.get_commands():
+        embed.add_field(name=f"/{cmd.name}", value=cmd.description or "No description")
+    try:
+        await interaction.user.send(embed=embed)
+        await interaction.response.send_message("Check your DMs!", ephemeral=True)
+    except discord.Forbidden:
+        await interaction.response.send_message("Could not DM you.", ephemeral=True)   
+
+        
+
 @tree.command(name="top", description="Shows Mee6 Leaderboard")
 async def top(interaction: discord.Interaction):
     await interaction.response.defer()
@@ -71,10 +86,14 @@ async def top(interaction: discord.Interaction):
     view = LeaderboardView(pages, interaction)
     await interaction.followup.send(embed=view.build_embed(), view=view)
 
-# #Show danii's sensitivity (/sens)
-@tree.command(name="sens", description="Show danii's sensitivity")
-async def sens(interaction: discord.Interaction):
-    await interaction.response.send_message(f"Danii's Apex Legends sensitivity is 2.1 @ 1600dpi")
+
+
+# # #Show danii's sensitivity (/sens)
+# @tree.command(name="sens", description="Show danii's sensitivity")
+# async def sens(interaction: discord.Interaction):
+#     await interaction.response.send_message(f"Danii's Apex Legends sensitivity is 2.1 @ 1600dpi")
+
+
 
 @client.event
 async def on_ready():

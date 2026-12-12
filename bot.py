@@ -52,7 +52,7 @@ class LeaderboardView(View):
 
 
 #Help command (/help)
-@tree.command(name="help")
+@tree.command(name="plshelp")
 async def help_cmd(interaction: discord.Interaction):
     embed = discord.Embed(title="Commands")
     for cmd in tree.get_commands():

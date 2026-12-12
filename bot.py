@@ -21,7 +21,7 @@ class LeaderboardView(View):
         start = self.current * 10 + 1
         lines = []
         for i, p in enumerate(self.pages[self.current], start):
-            lines.append(f"**#{i}** {p['username']}#{p['discriminator']} — Level {p['level']} ({p['xp']} XP)")
+            lines.append(f"**#{i}** {p['username']} — Level {p['level']} ({p['xp']} XP)")
         return discord.Embed(
             title=f"🏆 Level Leaderboard — Page {self.current + 1}/{len(self.pages)}",
             description="\n".join(lines),
